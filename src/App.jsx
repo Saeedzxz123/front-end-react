@@ -1,12 +1,34 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
+
+import * as petService from './services/petService'
+
+import PetList from './components/PetList'
 
 function App() {
 
+  const [pets, setPets] = useState([])
+
+  
+  useEffect(()=>{
+    const getAllPets = async () => {
+    try {  const data = await petService.index();
+    setPets(data)
+  }
+  catch(err){
+    console.log(err)
+  }
+}
+    getAllPets()
+
+  },[])
+
   return (
-    <>
-   <h1>Hi</h1>     
-    </>
+ <>
+
+   <PetList pets={pets}/>   
+
+   </>
   )
 }
 
